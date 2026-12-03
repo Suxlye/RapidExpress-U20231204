@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RapidExpress · Operaciones</title><link rel="stylesheet" href="/styles.css"><script src="/app.js" defer></script></head>
+<body>
+<header><div class="brand">R<span>↗</span> RapidExpress</div><span id="connection">Conectando…</span></header>
+<main><div class="intro"><p class="eyebrow">CENTRO DE OPERACIONES</p><h1>Cada envío, bajo control.</h1><p>Gestiona tus clientes, entregas, repartidores y pagos desde un solo lugar.</p></div>
+<nav aria-label="Secciones"><button data-tab="clientes" class="active">Clientes</button><button data-tab="envios">Envíos</button><button data-tab="repartidores">Repartidores</button><button data-tab="pagos">Pagos</button><button data-tab="busquedas">Búsquedas e informes</button></nav>
+<p id="notice" role="status" hidden></p>
+<section id="management"><div class="section-title"><div><h2 id="title">Clientes</h2><p id="count"></p></div><button id="refresh" class="secondary">Actualizar</button></div>
+<div class="layout"><article class="card"><h3 id="form-title">Nuevo registro</h3><form id="editor"><div id="fields"></div><div class="actions"><button type="submit">Guardar registro</button><button type="button" id="cancel" class="secondary">Limpiar</button></div></form></article>
+<article class="card records"><div class="table-wrap"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table></div><div class="pagination"><button id="prev" class="secondary">Anterior</button><span id="page"></span><button id="next" class="secondary">Siguiente</button></div></article></div></section>
+<section id="searches" hidden><div class="section-title"><div><h2>Búsquedas e informes</h2><p>Combina filtros para consultar la operación.</p></div></div><article class="card"><label>Tipo de consulta<select id="search-type"><option value="envios">1. Envíos pendientes o en ruta</option><option value="repartidores">2. Repartidores por disponibilidad y zona</option><option value="pagos">3. Pagos que requieren revisión</option><option value="clientes">4. Clientes con más envíos y costos acumulados</option><option value="entregas">5. Repartidores con mayor volumen de entregas</option></select></label><form id="search-form"><div id="search-fields" class="filter-grid"></div><button type="submit">Buscar resultados</button></form></article><article class="card results"><h3 id="result-title">Resultados</h3><div id="results">Selecciona los filtros y pulsa Buscar resultados.</div></article></section>
+</main><footer>RapidExpress · Administración de logística</footer>
+</body></html>

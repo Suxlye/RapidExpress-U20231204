@@ -1,0 +1,11 @@
+import mongoose from 'mongoose';
+const { Schema } = mongoose;
+const text = { type: String, required: true, trim: true, maxlength: 200 };
+const money = { type: Number, required: true, min: 0, max: 1000000 };
+const ref = (model, required = true) => ({ type: Schema.Types.ObjectId, ref: model, required });
+const options = { timestamps: true, strict: 'throw' };
+export const Cliente = mongoose.model('Cliente', new Schema({ nombre: text, correo: { ...text, match: /^[^\s@]+@[^\s@]+\.[^\s@]+$/ }, telefono: text, direccion: text }, options), 'clientes');
+export const Repartidor = mongoose.model('Repartidor', new Schema({ nombre: text, telefono: text, disponible: { type: Boolean, required: true }, zonas: { type: [String], required: true, validate: v => v.length > 0 && v.every(z => z.trim().length > 0 && z.length <= 200) } }, options), 'repartidores');
+export const Envio = mongoose.model('Envio', new Schema({ cliente: ref('Cliente'), repartidor: ref('Repartidor', false), destinatario: text, direccion: text, departamento: text, costo: money, estado: { type: String, enum: ['pendiente', 'en_ruta', 'entregado', 'cancelado'], required: true } }, options), 'envios');
+export const Pago = mongoose.model('Pago', new Schema({ envio: ref('Envio'), monto: money, metodo: { type: String, enum: ['efectivo', 'tarjeta', 'transferencia'], required: true }, estado: { type: String, enum: ['pendiente', 'en_revision', 'aprobado', 'rechazado'], required: true } }, options), 'pagos');
+export const models = { clientes: Cliente, repartidores: Repartidor, envios: Envio, pagos: Pago };

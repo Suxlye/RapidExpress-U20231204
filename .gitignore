@@ -1,0 +1,6 @@
+node_modules/
+.env
+coverage/
+.npm-cache/
+.ssh_known_hosts*
+.deploy/
