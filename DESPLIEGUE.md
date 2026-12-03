@@ -9,6 +9,18 @@
 | Aplicación | http://20.220.125.231:9031 |
 | Salud MongoDB | http://20.220.125.231:9031/api/salud |
 | Carpeta remota | /home/elmeru20231204/rapidexpress |
+| Repositorio | https://github.com/Suxlye/RapidExpress-U20231204 |
+
+## Estado verificado
+
+- Usuario individual creado con permisos sudo y acceso SSH comprobado.
+- Docker y Docker Compose instalados en Ubuntu.
+- Regla TCP 9031 registrada; UFW está inactivo y no se ha activado en el servidor compartido.
+- Proyecto transferido e imagen Docker construida correctamente en la MV.
+- Contenedor `U20231204` creado con mapeo `9031:3000`; permanece sin iniciar hasta configurar Atlas.
+- Una ejecución temporal del HTML respondió HTTP 200 desde fuera de la MV en el puerto 9031. Esta prueba verifica la red, no la base de datos. La ejecución temporal se retiró después.
+- Falta la URI de Atlas y comprobar los documentos de la base anterior. No hay conexión real ni CRUD remoto verificados todavía.
+- Repositorio creado como privado. El acceso del docente requiere invitación o autorización para hacerlo público.
 
 ## Acceder con el usuario individual
 
