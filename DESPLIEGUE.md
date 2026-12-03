@@ -17,9 +17,11 @@
 - Docker y Docker Compose instalados en Ubuntu.
 - Regla TCP 9031 registrada; UFW está inactivo y no se ha activado en el servidor compartido.
 - Proyecto transferido e imagen Docker construida correctamente en la MV.
-- Contenedor `U20231204` iniciado con mapeo `9031:3000` y `.env` transferido por SSH con autorización del propietario. El arranque sigue fallando al conectar desde la MV; debe autorizarse su IP en Atlas.
-- Una ejecución temporal del HTML respondió HTTP 200 desde fuera de la MV en el puerto 9031. Esta prueba verifica la red, no la base de datos. La ejecución temporal se retiró después.
-- La URI de Atlas se verificó correctamente desde el equipo local. La MV tiene IP de salida `20.220.125.231` y presenta un error de conexión TLS al clúster; revisar la lista IP Access List de Atlas. No hay conexión real ni CRUD remoto verificados todavía. En la base `RapidExpress` no se encontraron colecciones al revisarla desde el equipo local.
+- Contenedor `U20231204` iniciado con mapeo `9031:3000` y `.env` transferido por SSH con autorización del propietario. Conexión real a Atlas confirmada por `/api/salud`: `{"conectado":true}`.
+- Interfaz HTML, CSS y JavaScript accesibles desde la dirección pública de la MV.
+- Cuatro CRUD verificados contra la API pública: crear, listar, consultar por ID, editar y eliminar clientes, repartidores, envíos y pagos.
+- Cinco búsquedas verificadas con documentos temporales en Atlas, incluidos los informes de clientes y repartidores. Todos los registros temporales se eliminaron y se comprobó su ausencia mediante HTTP 404.
+- La base `RapidExpress` estaba vacía antes de la prueba. No se han importado los datos de la entrega anterior.
 - Repositorio creado como privado. El acceso del docente requiere invitación o autorización para hacerlo público.
 
 ## Acceder con el usuario individual

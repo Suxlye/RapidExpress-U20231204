@@ -111,6 +111,6 @@ npm.cmd test
 
 Las pruebas utilizan una instancia temporal real de MongoDB mediante mongodb-memory-server: no tocan Atlas ni la base anterior. La primera ejecución descarga el binario de MongoDB y requiere conexión a Internet. Comprueban los cuatro CRUD, filtros, agregaciones, referencias, validaciones, respuestas HTTP y servicio del HTML.
 
-La imagen se construyó y el contenedor se creó en Ubuntu para el puerto 9031. El arranque con la base real está pendiente de la URI de Atlas y de verificar la compatibilidad con sus documentos reales. Consultar [estado del despliegue](DESPLIEGUE.md).
+La aplicación está desplegada en Ubuntu en el puerto 9031 y su conexión a Atlas está verificada. Se comprobaron los cuatro CRUD y las cinco búsquedas desde la API pública con registros temporales, eliminados al terminar. La base estaba vacía; no se importaron datos de la entrega anterior. Consultar [estado del despliegue](DESPLIEGUE.md).
 
 Referencias técnicas: [Express](https://expressjs.com/en/5x/api/express/) y [conexión de Mongoose](https://mongoosejs.com/docs/connections.html).
